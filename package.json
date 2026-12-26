@@ -1,0 +1,41 @@
+{
+  "name": "t3berry",
+  "version": "0.2.0",
+  "description": "Self-hosted T3 Code gateway for BlackBerry OS 7",
+  "license": "GPL-2.0-or-later",
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "t3berry": "launch.cjs"
+  },
+  "files": [
+    "launch.cjs",
+    "t3berry",
+    "gateway/*.py",
+    "uv.lock",
+    "pyproject.toml",
+    "NOTICE.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jhammond045/t3berry.git"
+  },
+  "homepage": "https://jhammond045.github.io/t3berry/",
+  "bugs": {
+    "url": "https://github.com/jhammond045/t3berry/issues"
+  },
+  "keywords": [
+    "blackberry",
+    "t3-code",
+    "java-me",
+    "self-hosted",
+    "ssh"
+  ]
+}

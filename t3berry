@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Run from a download, checkout, or the npm shim. Services use a durable copy.
+set -euo pipefail
+umask 077
+src=$(cd "$(dirname "$0")" && pwd -P)
+root=${T3BERRY_INSTALL:-"$HOME/.local/share/t3berry/0.2.0"}
+mkdir -p "$root/gateway"
+root=$(cd "$root" && pwd -P)
+if [[ "$src" != "$root" ]]; then
+    cp -p "$src"/gateway/*.py "$root/gateway/"
+    cp -p "$src"/{pyproject.toml,uv.lock,t3berry} "$root/"
+    chmod 700 "$root/t3berry"
+fi
+cd "$root"
+if [[ ! -x .venv/bin/python || ! -f .installed || ${1:-} == setup || uv.lock -nt .installed ]]; then
+    if command -v uv >/dev/null; then
+        installer=$(command -v uv)
+    else
+        if [[ ! -x bootstrap/bin/uv ]]; then
+            python3 -m venv bootstrap || { echo 'Install uv or Python 3 with venv first.' >&2; exit 1; }
+            bootstrap/bin/python -m pip install --disable-pip-version-check 'uv==0.9.30'
+        fi
+        installer="$root/bootstrap/bin/uv"
+    fi
+    for option in "$@"; do
+        case "$option" in
+            --voice) touch .voice ;;
+            --no-voice) rm -f .voice ;;
+        esac
+    done
+    extra=()
+    if [[ -f .voice ]]; then extra=(--extra voice); fi
+    UV_PROJECT_ENVIRONMENT="$root/.venv" "$installer" sync --no-dev --frozen --python 3.12 ${extra[@]+"${extra[@]}"}
+    touch .installed
+fi
+exec "$root/.venv/bin/python" -m gateway "$@"

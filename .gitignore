@@ -1,0 +1,13 @@
+/classes/
+/classes-pv/
+/out/
+/dist/
+/lib/*.jar
+/ssh/res/preset/
+/node_modules/
+/.venv/
+__pycache__/
+.ruff_cache/
+*.pyc
+.DS_Store
+*.tgz

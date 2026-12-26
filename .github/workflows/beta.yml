@@ -1,0 +1,27 @@
+name: Build public beta
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --python 3.12
+      - run: export JAVA8_HOME="$JAVA_HOME" && lib/fetch.sh && ./build.sh && tests/check.sh
+      - run: .venv/bin/python tools/release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: T3Berry-public-beta
+          path: dist/
+          if-no-files-found: error

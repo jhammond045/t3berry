@@ -1,0 +1,8 @@
+[project]
+name = "t3berry"
+version = "0.2.0"
+requires-python = ">=3.12,<3.14"
+dependencies = ["asyncssh>=2.21"]
+
+[project.optional-dependencies]
+voice = ["faster-whisper>=1.1"]
