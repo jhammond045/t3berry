@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f3">
+<title>T3Berry — T3 Code for BlackBerry OS 7</title>
+<meta name="description" content="A self-hosted BlackBerry client for T3 Code. Start tasks, read replies, and dictate prompts from a Bold 9900 over Wi-Fi.">
+<meta property="og:title" content="T3Berry · T3 Code on your BlackBerry">
+<meta property="og:description" content="Run your coding agents on your computer. Take the conversation with you on your Bold.">
+<link rel="icon" href="berry.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header class="wrap">
+<a href="#top" class="brand"><img width="31" height="34" src="berry.svg" alt="">T3Berry</a>
+<nav aria-label="Main"><a href="#setup">Setup</a><a href="#downloads">Downloads</a><a class="git" href="https://github.com/jhammond045/t3berry">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="top">
+<section class="wrap hero">
+<div class="intro">
+<p class="tag"><i></i> 0.2.0 &nbsp; PUBLIC BETA</p>
+<h1>T3 Code on<br>your <em>Bold.</em></h1>
+<p class="lede">Start a coding task, read the reply, and type a follow-up on your BlackBerry. Your agents keep running on your computer.</p>
+<div class="actions"><a class="cta" href="T3Berry-0.2.0.zip" download><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>Download beta</a><a class="link" href="#setup">How to install <span aria-hidden="true">↓</span></a></div>
+<p class="fine">BlackBerry OS 7 &nbsp; / &nbsp; macOS or Linux &nbsp; / &nbsp; GPL-2.0+</p>
+</div>
+<figure aria-label="Interactive T3Berry app preview with sample data">
+<div class="spot"></div>
+<div class="phone">
+<img src="bold.svg" width="360" height="620" alt="Illustration of a BlackBerry Bold 9900" fetchpriority="high">
+<div class="screen" aria-live="polite">
+<div class="bar">T3BERRY &nbsp; / &nbsp; local &nbsp; / &nbsp; Finished<strong>Fix the login page</strong></div>
+<div class="conversation"><small>YOU</small>Can you fix the sign-in button on mobile?<small>T3</small>Fixed the spacing and made the button easier to tap. All 18 tests passed.</div>
+<div class="soft"><span>Back</span><b>Reply</b><span>Mic</span><span>Refresh</span></div>
+</div>
+</div>
+<figcaption><span class="mono">PREVIEW</span>
+<button type="button" aria-pressed="true">Reply</button><button type="button" aria-pressed="false">Threads</button><button type="button" aria-pressed="false">Voice</button>
+</figcaption>
+</figure>
+</section>
+<section class="setup" id="setup"><div class="wrap">
+<p class="tag">GET STARTED</p>
+<h2>One computer. One Bold.</h2>
+<p class="sub">Use a trusted Wi-Fi network. No relay or Tailscale account needed.</p>
+<div class="steps">
+<article><div class="number">01</div><h3>Start the gateway</h3><p>Open a project in <a href="https://t3.codes/">T3 Code</a>. Unzip the beta kit on your computer, then run this from its folder with <a href="https://docs.astral.sh/uv/">uv</a> or Python 3 installed.</p>
+<div class="command"><code>bash ./t3berry setup</code><button type="button" data-copy>Copy</button></div>
+</article>
+<article><div class="number">02</div><h3>Install the phone app</h3><p>Transfer <b>t3berry.jad</b> and <b>t3berry.jar</b> to the same folder by USB or Bluetooth. Open the JAD in Files, select Download and allow network access.</p></article>
+<article><div class="number">03</div><h3>Pair over Wi-Fi</h3><p>Enter the computer address and port. Compare the full fingerprint on both screens before entering the one-time code. Choose a PIN and open your first thread.</p></article>
+</div>
+<p class="hint">Paired devices can direct agents with your permissions. Keep the gateway private. <a href="https://github.com/jhammond045/t3berry#administration">Manage devices ↗</a></p>
+</div></section>
+<section class="wrap downloads" id="downloads">
+<div><p class="tag">RELEASE 0.2.0</p><h2>Downloads</h2>
+<p>The complete kit includes the phone app, gateway, setup guide and source.</p>
+<p class="note">Tested in a Java ME emulator. Physical Bold 9900 testing is still pending. BlackBerry 10 and Android use different runtimes.</p></div>
+<div class="files">
+<a href="T3Berry-0.2.0.zip">Complete beta kit <span>ZIP ↓</span></a>
+<a href="t3berry.jad">Phone installer <span>JAD ↓</span></a>
+<a href="t3berry.jar">Phone app <span>JAR ↓</span></a>
+<a href="t3berry-0.2.0.tgz">Gateway for npm <span>TGZ ↓</span></a>
+<a href="T3Berry-source-0.2.0.zip">Source code <span>ZIP ↓</span></a>
+<a href="SHA256SUMS">Verify downloads <span>SHA256 ↗</span></a>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><div><a href="#top" class="brand"><img src="berry.svg" width="22" height="24" alt="">T3Berry</a>
+<p>Independent software built on <a href="https://github.com/0xProbabillity/claudeberry">ClaudeBerry</a> and <a href="https://github.com/cobanov/berryssh">BerrySSH</a>.</p></div>
+<nav aria-label="Project"><a href="https://github.com/jhammond045/t3berry/issues">Report an issue</a><a href="NOTICE.md">Credits</a><a href="LICENSE">License</a></nav>
+</div></footer>
+</body></html>

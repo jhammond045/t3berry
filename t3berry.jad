@@ -1,0 +1,8 @@
+MIDlet-Name: T3Berry
+MIDlet-Version: 0.2.0
+MIDlet-Vendor: T3Berry
+MIDlet-1: T3Berry,/icon.png,berryssh.device.T3Berry
+MicroEdition-Profile: MIDP-2.0
+MicroEdition-Configuration: CLDC-1.1
+MIDlet-Jar-URL: t3berry.jar
+MIDlet-Jar-Size: 102857
